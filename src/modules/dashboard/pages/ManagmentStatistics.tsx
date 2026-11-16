@@ -3,6 +3,7 @@ import { getDashboardOverview, getManagementStatistics } from "@/services";
 import { useQuery } from "@tanstack/react-query";
 import StatsCards from "../components/managment-statistics/StatsCards";
 import RevenueSummary from "../components/managment-statistics/RevenueSummary";
+import RevenueReport from "../components/managment-statistics/RevenueReport";
 import PlansRevenueChart from "../components/managment-statistics/PlansRevenueChart";
 import MonthlySubscriptionsChart from "../components/managment-statistics/MonthlySubscriptionsChart";
 import CashbackReport from "../components/managment-statistics/CashbackReport";
@@ -44,6 +45,8 @@ const ManagmentStatistics = () => {
       </div>
 
       <Statistics />
+
+      <RevenueReport />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <RevenueSummary data={data} isLoading={isLoading} />

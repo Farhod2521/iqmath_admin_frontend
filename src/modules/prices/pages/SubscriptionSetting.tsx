@@ -9,6 +9,7 @@ import {
   postSubscriptionSetting,
   putSubscriptionSetting,
 } from "../services";
+import { DEFAULT_TARIFF_OPTIONS } from "../services/setting";
 import { toast } from "react-toastify";
 import { handleApiError } from "@/shared/utils/handleApiError";
 import { DeleteOutlined } from "@ant-design/icons";
@@ -70,6 +71,12 @@ const SubscriptionSetting = () => {
     {
       title: t("subscription.freeTrialDays"),
       dataIndex: "free_trial_days",
+    },
+    {
+      title: t("subscription.defaultTariff", "Sinov muddatidagi tarif"),
+      dataIndex: "default_tariff",
+      render: (value: string) =>
+        DEFAULT_TARIFF_OPTIONS.find((option) => option.value === value)?.label ?? "Start Pro",
     },
     {
       title: t("action"),

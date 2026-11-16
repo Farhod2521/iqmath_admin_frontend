@@ -32,5 +32,28 @@ export type DashboardOverview = {
   activity: OverviewActivityPoint[];
 };
 
+export type RevenueGroup = "day" | "month" | "year";
+
+export type RevenueReport = {
+  from: string;
+  to: string;
+  group: RevenueGroup;
+  total_amount: number;
+  original_amount: number;
+  discount_amount: number;
+  student_cashback: number;
+  teacher_cashback: number;
+  net_amount: number;
+  payments_count: number;
+  students_count: number;
+  average_check: number;
+  series: { period: string; amount: number; net: number; count: number }[];
+  by_plan: { plan: string; months: number; amount: number; count: number }[];
+};
+
+/** Pul hisoboti: tanlangan oraliq (from/to — YYYY-MM-DD) va guruhlash (kun/oy/yil) */
+export const getRevenueReport = (params: { from: string; to: string; group: RevenueGroup }) =>
+  axiosApi.get<RevenueReport>("/management/statistics/revenue/", params);
+
 export const getDashboardOverview = (days: number) =>
   axiosApi.get<DashboardOverview>("/management/statistics/overview/", { days });
