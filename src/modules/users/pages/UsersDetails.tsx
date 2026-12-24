@@ -114,19 +114,9 @@ const UsersDetails = () => {
               <p className="text-sm text-gray-500">{t("paymentStatus")}</p>
 
               <div className="flex flex-col gap-1 mt-1">
-                <span className="flex items-center text-sm text-yellow-600">
-                  <div className="w-2 h-2 rounded-full bg-yellow-400 mr-2" />
-                  {data?.payment_status_count?.pending} {t("pending")}
-                </span>
-
                 <span className="flex items-center text-sm text-green-600">
                   <div className="w-2 h-2 rounded-full bg-green-400 mr-2" />
                   {data?.payment_status_count?.success} {t("success")}
-                </span>
-
-                <span className="flex items-center text-sm text-red-600">
-                  <div className="w-2 h-2 rounded-full bg-red-400 mr-2" />
-                  {data?.payment_status_count?.failed} {t("failed")}
                 </span>
 
                 <span className="flex items-center text-sm text-gray-600">

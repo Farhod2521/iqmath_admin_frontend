@@ -11,7 +11,7 @@ export type UsersUniversalStatisticsData = {
   last_payment_amount: number;
   last_payment_date: string;
   last_payment_time: string;
-  payment_status_count: { pending: number; success: number; failed: number };
+  payment_status_count: { success: number };
   phone: string;
   referral_students: any[];
   referral_students_count: number;

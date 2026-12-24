@@ -25,14 +25,6 @@ const formatMoney = (v: any) => {
   return n.toLocaleString("uz-UZ");
 };
 
-const statusColor = (status?: string) => {
-  const s = (status || "").toLowerCase();
-  if (s === "success" || s === "paid") return "green";
-  if (s === "pending" || s === "processing") return "gold";
-  if (s === "failed" || s === "canceled" || s === "cancelled") return "red";
-  return "default";
-};
-
 const formatAmount = (amount: number) => {
   return new Intl.NumberFormat("uz-UZ", {
     style: "decimal",
@@ -57,25 +49,6 @@ const Payment = () => {
     queryKey: ["payments"],
     queryFn: getPayments,
   });
-
-  const getStatusTag = (status: string) => {
-    const map: any = {
-      pending: {
-        color: "gold",
-        label: i18n.language === "ru" ? "В ожидании" : "Kutilmoqda",
-      },
-      completed: {
-        color: "green",
-        label: i18n.language === "ru" ? "Подтверждено" : "Tasdiqlangan",
-      },
-      failed: {
-        color: "red",
-        label: i18n.language === "ru" ? "Отменено" : "Bekor qilingan",
-      },
-    };
-
-    return <Tag color={map[status]?.color}>{map[status]?.label}</Tag>;
-  };
 
   useEffect(() => {
     if (error) handleApiError(error);
@@ -133,16 +106,6 @@ const Payment = () => {
           ) : (
             "-"
           ),
-      },
-      {
-        title: t("status"),
-        dataIndex: "status",
-        key: "status",
-        render: (status: string) => (
-          <Tag color={statusColor(status)} style={{ fontWeight: 700 }}>
-            {status === "success" ? t("success") : t("cancelled")}
-          </Tag>
-        ),
       },
       {
         title: i18n.language === "ru" ? "Способ оплаты" : "To'lov usuli",
